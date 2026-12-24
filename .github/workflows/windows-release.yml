@@ -1,7 +1,7 @@
 name: Windows x64
 on:
   push:
-    branches: [feature/russian-localization]
+    branches: ['release/v*-ru.*']
     tags: ['v*-ru.*']
   workflow_dispatch:
 
@@ -13,10 +13,10 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Test Russian UI and settings bridge
@@ -32,4 +32,36 @@ jobs:
           cmake --build --preset windows-release --parallel 4 --target lume-application-settings-protocol-test lume-application-settings-service-test || exit /b 1
           ..\build-artifacts\native-rebuild\release\lume-application-settings-protocol-test.exe || exit /b 1
           ..\build-artifacts\native-rebuild\release\lume-application-settings-service-test.exe --language || exit /b 1
-          cmake --build --preset windows-release --parallel 4 --target LumeShell LumeMusicHost LumeIconHost lume-minimize-animation-payload || exit /b 1
+          cmake --build --preset windows-release --parallel 4 --target LumeShell LumeIconHost lume-minimize-animation-payload || exit /b 1
+      - name: Package SeverDesk and verify ZIP
+        working-directory: native-rebuild
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^(release/)?v', ''
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { $version = '1.1.7-ru.0' }
+          python tools/release/package-severdesk.py $version $env:GITHUB_SHA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SeverDesk-windows-x64
+          path: build-artifacts/severdesk/
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SeverDesk-windows-x64
+      - name: Publish the tested archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME#release/}"
+          sha256sum --check *.zip.sha256
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "SeverDesk $tag · Windows x64" --notes-file notes.md *.zip *.zip.sha256

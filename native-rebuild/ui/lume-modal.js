@@ -9,7 +9,7 @@ const copy = {
     login: "登录",
     confirm: "知道了",
     updateTitle: "发现新版本",
-    updateVersion: version => `LumeDesktop ${version}`,
+    updateVersion: version => `SeverDesk ${version}`,
     updateBody: "新版本已发布",
     updateReady: "更新已下载，安装后即可使用",
     updateDownloading: "正在下载更新",
@@ -30,7 +30,7 @@ const copy = {
     login: "Войти",
     confirm: "Понятно",
     updateTitle: "Доступно обновление",
-    updateVersion: version => `LumeDesktop ${version}`,
+    updateVersion: version => `SeverDesk ${version}`,
     updateBody: "Новая версия готова к загрузке.",
     updateReady: "Обновление загружено и готово к установке.",
     updateDownloading: "Загрузка обновления",
@@ -51,7 +51,7 @@ const copy = {
     login: "Sign in",
     confirm: "OK",
     updateTitle: "Update available",
-    updateVersion: version => `LumeDesktop ${version}`,
+    updateVersion: version => `SeverDesk ${version}`,
     updateBody: "A new version is ready to download.",
     updateReady: "The update is downloaded and ready to install.",
     updateDownloading: "Downloading update",
@@ -92,7 +92,7 @@ export function createLumeModalController(document, {
   dialog.innerHTML = `
     <div class="lume-modal__surface">
       <div class="lume-modal__header">
-        <div class="lume-modal__brand">${LUME_LOGO}<span>LumeDesktop</span></div>
+        <div class="lume-modal__brand">${LUME_LOGO}<span>SeverDesk</span></div>
         <button type="button" class="lume-modal__close" data-lume-modal-close><span aria-hidden="true">&#xE8BB;</span></button>
       </div>
       <h2 class="lume-modal__title" data-lume-modal-title></h2>

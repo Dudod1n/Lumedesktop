@@ -5,11 +5,11 @@ import {localizeChinese} from './localization.js';
 const icon = (path) =>
   `<svg class="svg-inline--fa" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${path}"/></svg>`;
 const labels={
-  'zh-CN':{window:'Lume 窗口栏',login:'登录',loginTitle:'登录 Lume',menu:'打开账户菜单',account:'Lume 账户菜单',user:'用户设置',logout:'退出登录',
+  'zh-CN':{window:'SeverDesk 窗口栏',login:'登录',loginTitle:'登录 Lume',menu:'打开账户菜单',account:'Lume 账户菜单',user:'用户设置',logout:'退出登录',
     restoring:'正在恢复...',reconnecting:'等待重新连接',authorizing:'登录中...',cancel:'取消登录',working:'正在处理...',fallback:'Lume 用户',
     settings:'设置',music:'音乐',wallpaper:'壁纸',minimize:'最小化',maximize:'全屏',restore:'还原',close:'关闭',vip:'VIP 会员'},
   ru: {
-    window: "Панель окна Lume",
+    window: "Панель окна SeverDesk",
     login: "Войти",
     loginTitle: "Войти в Lume",
     menu: "Открыть меню учётной записи",
@@ -31,7 +31,7 @@ const labels={
     close: "Закрыть",
     vip: "VIP-подписка",
   },
-  en:{window:'Lume window controls',login:'Sign in',loginTitle:'Sign in to Lume',menu:'Open account menu',account:'Lume account menu',user:'User settings',logout:'Sign out',
+  en:{window:'SeverDesk window controls',login:'Sign in',loginTitle:'Sign in to Lume',menu:'Open account menu',account:'Lume account menu',user:'User settings',logout:'Sign out',
     restoring:'Restoring...',reconnecting:'Waiting to reconnect',authorizing:'Signing in...',cancel:'Cancel sign-in',working:'Working...',fallback:'Lume user',
     settings:'Settings',music:'Music',wallpaper:'Wallpaper',minimize:'Minimize',maximize:'Fullscreen',restore:'Restore',close:'Close',vip:'VIP member'},
 };

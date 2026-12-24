@@ -634,9 +634,10 @@ struct DesktopApplication::State {
                     window.SetInterfaceScale(command->scalePercent);
                     return;
                 }
-                if(command->action==ui::ApplicationSettingsAction::CheckUpdate&&updateNotifications.RequestManual()) {
-                    if(!exiting)Post(applicationSettings.State());
-                } else if(const auto reply=applicationSettings.HandlePage(*command,window.Handle()))Post(*reply);
+                if(command->action==ui::ApplicationSettingsAction::CheckUpdate ||
+                   command->action==ui::ApplicationSettingsAction::DownloadUpdate ||
+                   command->action==ui::ApplicationSettingsAction::InstallUpdate)return;
+                if(const auto reply=applicationSettings.HandlePage(*command,window.Handle()))Post(*reply);
             } else if(const auto rename=ui::ParseOrganizerRenamePageJson(message)) {
                 if(const auto reply=organizer.RenameFromPage(*rename)){Post(*reply);Wake();}
             } else if(const auto accountCommand=ui::ParseAccountPageJson(message))account.HandlePage(*accountCommand,window.Handle());
@@ -1141,11 +1142,11 @@ struct DesktopApplication::State {
         std::string titles;
         for(const auto& check:checks)if(check.status==CheckStatus::Problem)titles+=(titles.empty()?"":"、")+check.title;
         if (ui_language::russian.load()) {
-            diagnosticTray->ShowNotice(L"Проверка Lume обнаружила проблемы",
+            diagnosticTray->ShowNotice(L"Проверка SeverDesk обнаружила проблемы",
                 L"Некоторые компоненты могут работать некорректно. Нажмите, чтобы узнать подробности.");
             return;
         }
-        diagnosticTray->ShowNotice(L"Lume 自检发现问题",Wide("“"+titles+"”可能无法正常工作。点击查看原因和解决办法。"));
+        diagnosticTray->ShowNotice(L"SeverDesk 自检发现问题",Wide("“"+titles+"”可能无法正常工作。点击查看原因和解决办法。"));
     }
     void DrainReport() {
         const auto result=diagnosticJobs.Drain();
@@ -1445,7 +1446,7 @@ struct DesktopApplication::State {
             almanac.State(),todayTodo.State(),weather.State(),organizer.State(),dock.State(),desktopIcons.State(),
             taskbar.State(),minimize.State(),wallpaper.State(),applicationSettings.State()})
             RecordDiagnosticMessage(Utf8(snapshot));
-        updateNotifications.SetLanguage(lume::application_settings::UseEnglishFallback(applicationSettings.Preferences().language));updateNotifications.Start();
+        // SeverDesk releases are distributed via GitHub, outside the upstream updater.
         reminders.UpdateAppearance(Appearance());remindersStarted=true;reminders.Start();
         // Restack desktop widgets when Explorer replaces the desktop host after
         // they were shown (late desktop at boot, wallpaper WorkerW, Explorer restart).
@@ -1628,7 +1629,7 @@ int RunDesktopApplication(HINSTANCE instance){
         lume::platform::windows::diag::Initialize(std::filesystem::u8path(dataRoot)/L"Diagnostics");
     lume::platform::windows::diag::InstallCrashHandler();
     if(!dataMoveError.empty())lume::platform::windows::diag::Log("app","data directory: "+dataMoveError);
-    lume::platform::windows::diag::Log("app",std::string("Lume ")+lume::application_settings::CurrentVersion+" started"+
+    lume::platform::windows::diag::Log("app",std::string("SeverDesk ")+lume::application_settings::CurrentVersion+" started"+
         (launch.kind==lume::platform::windows::ShellLaunchKind::TrayOnly?" at sign-in (tray only)":"")+", pid "+std::to_string(GetCurrentProcessId()));
     // The environment once per run, off the startup path.
     std::thread([]{
