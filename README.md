@@ -1,6 +1,6 @@
 # Lume Desktop
 
-[Русский язык и сборка для Windows](README.ru.md)
+[Скачать SeverDesk для Windows x64](https://github.com/Dudod1n/Lumedesktop/releases/latest) · [Инструкция на русском](README.ru.md)
 
 这是 Lume Windows 桌面客户端（壁纸、桌面组件、任务栏、Dock、灵动岛、音乐等）的源码。
 本次导出的版本和源码提交写在 [`SOURCE-REVISION.txt`](SOURCE-REVISION.txt)。
