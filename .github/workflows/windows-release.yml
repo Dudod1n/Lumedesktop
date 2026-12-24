@@ -1,0 +1,35 @@
+name: Windows x64
+on:
+  push:
+    branches: [feature/russian-localization]
+    tags: ['v*-ru.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test Russian UI and settings bridge
+        working-directory: native-rebuild/ui
+        run: node --test --test-name-pattern=Russian tests/localization.test.js tests/settings-account-bridge.test.js
+      - name: Build and test Windows x64
+        working-directory: native-rebuild
+        shell: cmd
+        run: |
+          chcp 65001
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cmake --preset windows-release -DLUME_NOTIFICATION_IDENTITY=OFF || exit /b 1
+          cmake --build --preset windows-release --parallel 4 --target lume-application-settings-protocol-test lume-application-settings-service-test || exit /b 1
+          ..\build-artifacts\native-rebuild\release\lume-application-settings-protocol-test.exe || exit /b 1
+          ..\build-artifacts\native-rebuild\release\lume-application-settings-service-test.exe --language || exit /b 1
+          cmake --build --preset windows-release --parallel 4 --target LumeShell LumeMusicHost LumeIconHost lume-minimize-animation-payload || exit /b 1
